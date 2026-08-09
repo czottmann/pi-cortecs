@@ -1,6 +1,6 @@
 {
   "name": "@czottmann/pi-cortecs",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Cortecs.ai API provider extension for pi coding agent.",
   "type": "module",
   "license": "MIT",

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 - 2026-08-09
+
+- Make model catalog fetching resilient: per-attempt timeouts, retries with backoff for transient failures (timeouts, network errors, HTTP 429/5xx, invalid responses), and fast failure on permanent errors such as a bad API key.
+- Refresh the catalog through pi's `refreshModels` hook at startup and after `/login` instead of only at extension load.
+- Persist the last-known-good catalog and restore it when the API is unreachable, keeping models selectable during outages.
+- Always register the provider so it stays visible in `/login` even when the API is down.
+- `/cortecs-models` now lists the live catalog instead of the load-time snapshot.
+- Bump the `@earendil-works/pi-coding-agent` devDependency from `^0.79.0` to `^0.84.0` (required for the new `refreshModels` API).
+
 ## 2.0.1 - 2026-06-22
 
 - Ship the updated README (drop the redundant pi-install section, add an author section).
