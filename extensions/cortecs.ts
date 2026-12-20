@@ -30,6 +30,7 @@ interface CortecsModel {
 	};
 	context_size?: number;
 	tags?: string[];
+	input_modalities?: string[];
 }
 
 type RegisteredModel = {
@@ -61,7 +62,8 @@ function toRegisteredModel(model: CortecsModel): RegisteredModel | undefined {
 	if (!hasTag(model, "Tools")) return undefined;
 
 	const contextWindow = model.context_size ?? DEFAULT_CONTEXT_WINDOW;
-	const input: ("text" | "image")[] = hasTag(model, "Image") ? ["text", "image"] : ["text"];
+	const supportsImage = model.input_modalities?.includes("image") || hasTag(model, "Vision");
+	const input: ("text" | "image")[] = supportsImage ? ["text", "image"] : ["text"];
 
 	return {
 		id: model.id,

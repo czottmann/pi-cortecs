@@ -16,7 +16,7 @@ On startup the extension fetches the Cortecs model catalog, keeps the tool-capab
 
 ## How the extension works
 
-On load it fetches `GET https://api.cortecs.ai/v1/models`, keeps models tagged `Tools`, and registers them under the `cortecs` provider via `pi.registerProvider()` with the `openai-completions` adapter. Model metadata is derived from the catalog: `context_size` becomes the context window, `pricing.*` becomes pi cost metadata, the `Image` tag adds image input, and the `Reasoning` tag marks a model as reasoning-capable.
+On load it fetches `GET https://api.cortecs.ai/v1/models`, keeps models tagged `Tools`, and registers them under the `cortecs` provider via `pi.registerProvider()` with the `openai-completions` adapter. Model metadata is derived from the catalog: `context_size` becomes the context window, `pricing.*` becomes pi cost metadata, the `input_modalities` field (or the `Vision` tag) adds image input, and the `Reasoning` tag marks a model as reasoning-capable.
 
 `CORTECS_API_KEY` is sent with the catalog request when present, but the catalog is public, so models register without it. Inference needs a saved API key from `/login` or `CORTECS_API_KEY`. The extension also registers `/cortecs-models` to list the registered models.
 
